@@ -5,12 +5,13 @@ import java.sql.SQLException;
 import jakarta.servlet.http.HttpServletRequest;
 
 import org.apache.http.HttpRequest;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class SpnegoProxy extends GeneralHttpProxy {
 	public static final String KEY_AUTH_USER = "CurrentUser";
 	
-	private static final Logger log = Logger.getLogger(SpnegoProxy.class);
+	private static final Logger log = LogManager.getLogger(SpnegoProxy.class);
 	
 	@Override
 	protected String getValidOriginalUrlStart(){

@@ -11,7 +11,8 @@ import jakarta.servlet.ServletResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class InnerTokenFilter implements Filter {
 	
@@ -19,7 +20,7 @@ public class InnerTokenFilter implements Filter {
 	public static final String INNER_TOKEN_FROM ="ACCESS_FROM";	
 
 	
-	private static final Logger log = Logger.getLogger(InnerTokenFilter.class);
+	private static final Logger log = LogManager.getLogger(InnerTokenFilter.class);
 
 	@Override
 	public void doFilter(ServletRequest request, ServletResponse response,

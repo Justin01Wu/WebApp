@@ -5,13 +5,14 @@ import java.sql.SQLException;
 import jakarta.servlet.http.HttpServletRequest;
 
 import org.apache.http.HttpRequest;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import com.auth0.jwt.interfaces.DecodedJWT;
 
 public class AccessTokenProxy extends GeneralHttpProxy {
 	
-	private static Logger LOG = Logger.getLogger(AccessTokenProxy.class);
+	private static Logger LOG = LogManager.getLogger(AccessTokenProxy.class);
 	
 	@Override
 	protected void copyRequestHeaders(HttpServletRequest httpRequest, HttpRequest proxyRequest  ) {

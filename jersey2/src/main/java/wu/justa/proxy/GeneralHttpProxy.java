@@ -27,11 +27,12 @@ import org.apache.http.message.BasicHeader;
 import org.apache.http.message.BasicHttpEntityEnclosingRequest;
 import org.apache.http.message.BasicHttpRequest;
 import org.apache.http.message.HeaderGroup;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public abstract class GeneralHttpProxy implements Filter {
 	
-	private static Logger log = Logger.getLogger(GeneralHttpProxy.class);
+	private static Logger log = LogManager.getLogger(GeneralHttpProxy.class);
 	
 	//protected boolean doPreserveCookies = false;
 	protected boolean doPreserveHost = false;

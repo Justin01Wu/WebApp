@@ -7,7 +7,8 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -21,7 +22,7 @@ public class CreateAccessToken extends HttpServlet {
 
 	private static final long serialVersionUID = 1L;
 	
-	private static Logger LOG = Logger.getLogger(CreateAccessToken.class);
+	private static Logger LOG = LogManager.getLogger(CreateAccessToken.class);
 
 	public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
 		

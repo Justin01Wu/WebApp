@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+
+    <Appenders>
+        <Console name="STDOUT" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d{HH:mm:ss,SSS} %t %-5level (%c{1}:%L) - %msg%n"/>
+        </Console>
+
+        <RollingFile name="FILE" fileName="jersey2.log" filePattern="jersey2-%i.log">
+            <PatternLayout pattern="%d{ISO8601} %t %-5level %c{1}:%L - %msg%n"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="10000KB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="100"/>
+        </RollingFile>
+
+        <RollingFile name="ACCESS" fileName="vcapsAccess.log" filePattern="vcapsAccess-%i.log">
+            <PatternLayout pattern="%d{ISO8601}&#9;%-5level&#9;%msg%n"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="10000KB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="100"/>
+        </RollingFile>
+    </Appenders>
+
+    <Loggers>
+        <!-- 3rd-party loggers -->
+        <Logger name="org.apache" level="warn"/>
+        <Logger name="httpclient" level="warn"/>
+        <Logger name="org.springframework" level="warn"/>
+        <Logger name="com.jayway" level="warn"/>
+
+        <!-- set Root Logger - for production please change to 'info' -->
+        <Root level="trace">
+            <!-- for embedded tomcat we don't need file appender -->
+            <!-- <AppenderRef ref="FILE"/> -->
+            <AppenderRef ref="STDOUT"/>
+        </Root>
+    </Loggers>
+
+</Configuration>
